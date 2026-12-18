@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeOS - Daily Tasks</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        :root {
+            --bg: #0c0a18;
+            --panel: #171329;
+            --card: #211b38;
+            --purple: #a98bff;
+            --light-purple: #d7c8ff;
+            --muted: #aaa2c5;
+            --white: #ffffff;
+            --pink: #e5a5ff;
+            --green: #75d6ae;
+            --red: #ff8299;
+            --border: rgba(190, 165, 255, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 40px 18px;
+            font-family: 'Inter', sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(circle at 10% 10%, #33215b 0, transparent 32%),
+                radial-gradient(circle at 90% 85%, #261c50 0, transparent 35%),
+                var(--bg);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 35px;
+            background: rgba(23, 19, 41, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .top-label {
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 34px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .add-task-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px;
+            background: rgba(169, 139, 255, 0.07);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            margin-bottom: 18px;
+        }
+
+        input {
+            font-family: 'Inter', sans-serif;
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #100e20;
+            color: white;
+            outline: none;
+            font-size: 13px;
+            max-width: 100%;
+        }
+
+        input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(169, 139, 255, 0.12);
+        }
+
+        input::placeholder {
+            color: #817a9d;
+        }
+
+        .add-task-box input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        button {
+            font-family: 'Inter', sans-serif;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 15px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #8d6bea, #b18bff);
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(169, 139, 255, 0.25);
+        }
+
+        .notification-btn {
+            background: rgba(169, 139, 255, 0.13);
+            border: 1px solid rgba(169, 139, 255, 0.3);
+            color: var(--light-purple);
+            margin-bottom: 10px;
+        }
+
+        #notificationStatus {
+            color: var(--green);
+            font-size: 12px;
+            margin: 8px 0 20px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+        }
+
+        .heading-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .task-card {
+            background: linear-gradient(145deg, #211b38, #19152c);
+            padding: 20px;
+            margin: 13px 0;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--purple);
+            transition: 0.25s;
+        }
+
+        .task-card:hover {
+            border-color: rgba(169, 139, 255, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .task-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            color: #ffc77b;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .completed {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .complete-btn {
+            background: linear-gradient(135deg, #278b70, #48b995);
+        }
+
+        .edit-btn {
+            background: #7255bd;
+        }
+
+        .delete-btn {
+            background: rgba(255, 100, 130, 0.15);
+            border: 1px solid rgba(255, 100, 130, 0.3);
+            color: var(--red);
+        }
+
+        .reminder-btn {
+            background: linear-gradient(135deg, #6450bd, #9275e8);
+        }
+
+        .task-card form {
+            display: inline-block;
+            margin: 4px 4px 4px 0;
+        }
+
+        .task-card hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 17px 0;
+        }
+
+        .task-card h4 {
+            font-size: 13px;
+            color: var(--light-purple);
+            margin-bottom: 10px;
+        }
+
+        .task-card input {
+            margin: 5px 5px 5px 0;
+        }
+
+        .task-card p[id^="saved-"] {
+            color: var(--green);
+            font-size: 11px;
+            margin: 8px 0;
+        }
+
+        .empty-state {
+            padding: 22px;
+            text-align: center;
+            color: var(--muted);
+            background: rgba(169, 139, 255, 0.06);
+            border: 1px dashed var(--border);
+            border-radius: 13px;
+            font-size: 13px;
+        }
+
+        .completed-card {
+            border-left-color: var(--green);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--light-purple);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            color: white;
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 10px;
+            }
+
+            .container {
+                padding: 22px 16px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .task-card {
+                padding: 16px;
+            }
+
+            .task-card input {
+                width: 100%;
+            }
+
+            .add-task-box {
+                flex-direction: column;
+            }
+
+            .add-task-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-label">LIFEOS · PERSONAL PRODUCTIVITY</div>
+
+    <h1>🦋 My Daily Tasks</h1>
+    <p class="subtitle">Organize your day, stay focused and make every small step count.</p>
+
+    <!-- Add Task -->
+    <form class="add-task-box" method="POST" action="/tasks">
+        <input type="text" name="task"
+               placeholder="What do you want to accomplish today?" required>
+
+        <button type="submit" name="action" value="add">
+            + Add Task
+        </button>
+    </form>
+
+    <!-- Browser Notifications -->
+    <button class="notification-btn" type="button" onclick="enableNotifications()">
+        🔔 Enable Browser Notifications
+    </button>
+
+    <p id="notificationStatus"></p>
+
+    <!-- Pending Tasks -->
+    <div class="section">
+
+        <div class="section-heading">
+            <h2>⏳ Pending Tasks</h2>
+            <div class="heading-line"></div>
+        </div>
+
+        {% set pending_tasks = tasks | selectattr('2', 'equalto', 0) | list %}
+
+        {% if pending_tasks %}
+
+            {% for task in pending_tasks %}
+
+            <div class="task-card">
+
+                <h3>{{ task[1] }}</h3>
+                <p class="status">● Pending</p>
+
+                <!-- Complete Task -->
+                <form method="POST" action="/tasks">
+                    <input type="hidden" name="task_id" value="{{ task[0] }}">
+
+                    <button class="complete-btn"
+                            type="submit" name="action" value="complete">
+                        Mark Complete ✓
+                    </button>
+                </form>
+
+                <!-- Edit Task -->
+                <button class="edit-btn"
+                        type="button"
+                        onclick="toggleEdit('{{ task[0] }}')">
+                    ✏️ Edit Task
+                </button>
+
+                <form method="POST" action="/tasks"
+                      id="edit-{{ task[0] }}" hidden>
+
+                    <input type="hidden" name="task_id"
+                           value="{{ task[0] }}">
+
+                    <input type="text" name="task"
+                           value="{{ task[1] }}"
+                           placeholder="Enter updated task"
+                           required>
+
+                    <button type="submit" name="action" value="edit">
+                        Save Changes
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <!-- Reminder -->
+                <h4>🔔 Set Reminder</h4>
+
+                <input type="datetime-local"
+                       id="reminder-{{ task[0] }}">
+
+                <button class="reminder-btn"
+                        type="button"
+                        onclick="saveReminder('{{ task[0] }}', '{{ task[1] | e }}')">
+                    Save Reminder
+                </button>
+
+                <p id="saved-{{ task[0] }}"></p>
+
+                <button class="notification-btn" type="button"
+                        onclick="removeReminder('{{ task[0] }}')">
+                    Remove Reminder
+                </button>
+
+                <!-- Delete Task -->
+                <form method="POST" action="/tasks">
+                    <input type="hidden" name="task_id" value="{{ task[0] }}">
+
+                    <button class="delete-btn"
+                            type="submit" name="action" value="delete">
+                        Delete 🗑️
+                    </button>
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                🎉 No pending tasks! You are all caught up.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Completed Tasks -->
+    <div class="section">
+
+        <div class="section-heading">
+            <h2>✅ Completed Tasks</h2>
+            <div class="heading-line"></div>
+        </div>
+
+        {% set completed_tasks = tasks | selectattr('2', 'equalto', 1) | list %}
+
+        {% if completed_tasks %}
+
+            {% for task in completed_tasks %}
+
+            <div class="task-card completed-card">
+
+                <h3>{{ task[1] }}</h3>
+
+                <p class="completed">● Completed ✓</p>
+
+                <form method="POST" action="/tasks">
+                    <input type="hidden" name="task_id" value="{{ task[0] }}">
+
+                    <button class="delete-btn"
+                            type="submit" name="action" value="delete">
+                        Delete 🗑️
+                    </button>
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                Your completed tasks will appear here.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <a class="back-link" href="/dashboard">← Back to Dashboard</a>
+
+</div>
+
+<script>
+
+    // Edit Task
+    function toggleEdit(taskId) {
+        const editForm = document.getElementById("edit-" + taskId);
+
+        if (editForm) {
+            editForm.hidden = !editForm.hidden;
+        }
+    }
+
+    // Enable Notifications
+    function enableNotifications() {
+
+        if (!("Notification" in window)) {
+            alert("Your browser does not support notifications.");
+            return;
+        }
+
+        Notification.requestPermission().then(permission => {
+
+            document.getElementById("notificationStatus").innerText =
+                permission === "granted"
+                ? "Notifications enabled successfully! ✅"
+                : "Notification permission was not granted.";
+
+        });
+    }
+
+    // Save Reminder
+    function saveReminder(taskId, taskName) {
+
+        const input = document.getElementById("reminder-" + taskId);
+        const reminderTime = input.value;
+
+        if (!reminderTime) {
+            alert("Please select reminder date and time.");
+            return;
+        }
+
+        if (new Date(reminderTime).getTime() <= Date.now()) {
+            alert("Please select a future date and time.");
+            return;
+        }
+
+        const reminders = JSON.parse(
+            localStorage.getItem("lifeos_reminders") || "{}"
+        );
+
+        reminders[taskId] = {
+            title: taskName,
+            time: reminderTime,
+            notified: false
+        };
+
+        localStorage.setItem(
+            "lifeos_reminders",
+            JSON.stringify(reminders)
+        );
+
+        document.getElementById("saved-" + taskId).innerText =
+            "Reminder saved for: " +
+            new Date(reminderTime).toLocaleString();
+
+        alert("Reminder saved successfully! 🔔");
+    }
+
+    // Remove Reminder
+    function removeReminder(taskId) {
+
+        const reminders = JSON.parse(
+            localStorage.getItem("lifeos_reminders") || "{}"
+        );
+
+        delete reminders[taskId];
+
+        localStorage.setItem(
+            "lifeos_reminders",
+            JSON.stringify(reminders)
+        );
+
+        document.getElementById("saved-" + taskId).innerText = "";
+
+        const input = document.getElementById("reminder-" + taskId);
+        if (input) {
+            input.value = "";
+        }
+
+        alert("Reminder removed.");
+    }
+
+    // Check Reminders
+    function checkReminders() {
+
+        if (!("Notification" in window) ||
+            Notification.permission !== "granted") {
+            return;
+        }
+
+        const reminders = JSON.parse(
+            localStorage.getItem("lifeos_reminders") || "{}"
+        );
+
+        let changed = false;
+
+        for (const taskId in reminders) {
+
+            const reminder = reminders[taskId];
+
+            if (!reminder.notified &&
+                new Date(reminder.time).getTime() <= Date.now()) {
+
+                new Notification("LifeOS Task Reminder 🔔", {
+                    body: "Don't forget: " + reminder.title
+                });
+
+                reminder.notified = true;
+                changed = true;
+            }
+        }
+
+        if (changed) {
+            localStorage.setItem(
+                "lifeos_reminders",
+                JSON.stringify(reminders)
+            );
+        }
+    }
+
+    // Load Saved Reminders
+    window.addEventListener("DOMContentLoaded", function() {
+
+        const reminders = JSON.parse(
+            localStorage.getItem("lifeos_reminders") || "{}"
+        );
+
+        for (const taskId in reminders) {
+
+            const input = document.getElementById("reminder-" + taskId);
+            const saved = document.getElementById("saved-" + taskId);
+
+            if (input && saved) {
+
+                input.value = reminders[taskId].time;
+
+                saved.innerText =
+                    "Reminder saved for: " +
+                    new Date(reminders[taskId].time).toLocaleString();
+            }
+        }
+
+        checkReminders();
+
+        setInterval(checkReminders, 15000);
+
+    });
+
+</script>
+
+</body>
+</html>

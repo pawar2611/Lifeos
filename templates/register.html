@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOS | Create Account</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: #100d20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background glow */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.25;
+    z-index: -1;
+}
+
+body::before {
+    background: #8958ff;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #4530c9;
+    bottom: -120px;
+    right: -100px;
+}
+
+/* Main container */
+
+.register-container {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 610px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(29, 24, 50, 0.94);
+    border: 1px solid rgba(190, 160, 255, 0.18);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Left section */
+
+.brand-section {
+    padding: 55px 45px;
+    background: linear-gradient(145deg, #21183d, #171329);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-section::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(180, 145, 255, 0.12);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+}
+
+.brand-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 55px;
+}
+
+.brand-logo span {
+    color: #b69aff;
+}
+
+.brand-content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 37px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.brand-content h2 span {
+    color: #b69aff;
+}
+
+.brand-content p {
+    color: #aaa2c2;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 350px;
+}
+
+.butterfly {
+    font-size: 85px;
+    text-align: center;
+    margin-top: 35px;
+    filter: drop-shadow(0 0 20px rgba(172, 130, 255, 0.7));
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+/* Right section */
+
+.form-section {
+    padding: 55px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-section h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa2c2;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ded6f5;
+    margin-bottom: 10px;
+}
+
+.input-box {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 15px 16px;
+    background: #151126;
+    border: 1px solid #39304f;
+    border-radius: 12px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #777087;
+}
+
+input:focus {
+    border-color: #a98bff;
+    box-shadow: 0 0 0 3px rgba(169, 139, 255, 0.12);
+}
+
+/* Password visibility */
+
+.password-input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #b69aff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Button */
+
+.register-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8062dc, #ae8aff);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(145, 105, 255, 0.3);
+}
+
+/* Login link */
+
+.login-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #aaa2c2;
+}
+
+.login-text a {
+    color: #b69aff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #777087;
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media(max-width: 750px) {
+    .register-container {
+        max-width: 480px;
+        grid-template-columns: 1fr;
+    }
+
+    .brand-section {
+        padding: 30px;
+        text-align: center;
+    }
+
+    .brand-logo {
+        margin-bottom: 25px;
+    }
+
+    .brand-content h2 {
+        font-size: 28px;
+    }
+
+    .butterfly {
+        font-size: 55px;
+        margin-top: 15px;
+    }
+
+    .form-section {
+        padding: 40px 30px;
+    }
+}
+
+@media(max-width: 400px) {
+    .form-section {
+        padding: 30px 22px;
+    }
+
+    .brand-section {
+        padding: 25px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <!-- LEFT BRAND SECTION -->
+
+    <div class="brand-section">
+
+        <div class="brand-logo">
+            Life<span>OS.</span>
+        </div>
+
+        <div class="brand-content">
+            <h2>
+                Build Your Life.<br>
+                <span>Your Way.</span>
+            </h2>
+
+            <p>
+                One account. One platform.
+                Bring your studies, goals, tasks and everyday life
+                together with LifeOS.
+            </p>
+        </div>
+
+        <div class="butterfly">🦋</div>
+
+    </div>
+
+    <!-- RIGHT REGISTER SECTION -->
+
+    <div class="form-section">
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Join LifeOS and start organizing your life today.
+        </p>
+
+        <form method="POST" action="/register">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <div class="input-box">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Create Password</label>
+
+                <div class="input-box">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="password-input"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required>
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword()">
+                        Show
+                    </span>
+                </div>
+            </div>
+
+            <button type="submit" class="register-button">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="/login">Login here</a>
+        </p>
+
+        <div class="footer">
+            © 2026 LifeOS. Your Life, One Platform.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    const toggle = document.querySelector(".toggle-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "Hide";
+    } else {
+        password.type = "password";
+        toggle.textContent = "Show";
+    }
+}
+</script>
+
+</body>
+</html>

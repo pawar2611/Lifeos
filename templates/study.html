@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOS - Study Planner</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #0c0a18;
+    --panel: #171329;
+    --card: #211b38;
+    --purple: #a98bff;
+    --light-purple: #d7c8ff;
+    --muted: #aaa2c5;
+    --white: #ffffff;
+    --green: #75d6ae;
+    --red: #ff8299;
+    --border: rgba(190, 165, 255, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 18px;
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(circle at 10% 10%, #33215b 0, transparent 32%),
+        radial-gradient(circle at 90% 85%, #261c50 0, transparent 35%),
+        var(--bg);
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.header {
+    padding: 35px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #29204a, #47316e);
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.top-label {
+    color: var(--light-purple);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #d0c5e9;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.card {
+    background: rgba(23, 19, 41, 0.92);
+    padding: 28px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--light-purple);
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.study-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    background: #100e20;
+    color: white;
+}
+
+input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(169,139,255,0.12);
+}
+
+input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+input::placeholder {
+    color: #817a9d;
+}
+
+button {
+    padding: 12px 17px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s;
+    margin: 3px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #8d6bea, #b18bff);
+    color: white;
+}
+
+.complete-btn {
+    background: rgba(70, 185, 140, 0.15);
+    border: 1px solid rgba(117,214,174,0.3);
+    color: var(--green);
+}
+
+.delete-btn {
+    background: rgba(255, 100, 130, 0.13);
+    border: 1px solid rgba(255, 100, 130, 0.3);
+    color: var(--red);
+}
+
+.submit-area {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+}
+
+.submit-area button {
+    width: 100%;
+    padding: 15px;
+}
+
+.study-card {
+    background: linear-gradient(145deg, #211b38, #19152c);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--purple);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 16px;
+    transition: 0.25s;
+}
+
+.study-card:hover {
+    border-color: rgba(169,139,255,0.45);
+    transform: translateY(-2px);
+}
+
+.study-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    margin-bottom: 13px;
+    color: var(--light-purple);
+    overflow-wrap: anywhere;
+}
+
+.topic {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.topic strong {
+    color: white;
+}
+
+.study-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 17px 0;
+}
+
+.info-item {
+    background: rgba(169,139,255,0.12);
+    border: 1px solid rgba(169,139,255,0.16);
+    color: var(--light-purple);
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.pending {
+    color: #ffc77b;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.completed {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 15px;
+}
+
+.actions form {
+    display: inline-block;
+}
+
+.completed-card {
+    border-left-color: var(--green);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px 20px;
+    background: rgba(169,139,255,0.06);
+    border: 1px dashed var(--border);
+    border-radius: 13px;
+    color: var(--muted);
+}
+
+.empty-state h3 {
+    color: var(--light-purple);
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 13px;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 10px 0 25px;
+    color: var(--light-purple);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    color: white;
+    transform: translateX(-3px);
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 18px 10px;
+    }
+
+    .header, .card {
+        padding: 21px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .study-form {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-area {
+        grid-column: auto;
+    }
+
+    .study-card {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="top-label">LIFEOS · PERSONAL PRODUCTIVITY</div>
+        <h1>🦋 My Study Planner</h1>
+        <p>Organize your learning, manage your study time and achieve your academic goals.</p>
+    </div>
+
+    <!-- ADD STUDY PLAN -->
+    <div class="card">
+
+        <h2 class="section-title">✨ Create Study Plan</h2>
+
+        <form method="POST" action="/study" class="study-form">
+
+            <div class="field">
+                <label>📖 Subject</label>
+                <input type="text" name="subject"
+                       placeholder="Enter Subject" required>
+            </div>
+
+            <div class="field">
+                <label>📝 Study Topic</label>
+                <input type="text" name="topic"
+                       placeholder="Enter Study Topic" required>
+            </div>
+
+            <div class="field">
+                <label>📅 Study Date</label>
+                <input type="date" name="study_date" required>
+            </div>
+
+            <div class="field">
+                <label>⏰ Study Time</label>
+                <input type="time" name="study_time" required>
+            </div>
+
+            <div class="submit-area">
+                <button type="submit" name="action"
+                        value="add" class="primary-btn">
+                    + Save Study Plan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- STUDY PLANS -->
+    <div class="card">
+
+        <h2 class="section-title">📋 My Study Plans</h2>
+
+        {% if plans %}
+
+            {% for plan in plans %}
+
+            <div class="study-card {% if plan[5] == 1 %}completed-card{% endif %}">
+
+                <h3>📚 {{ plan[1] }}</h3>
+
+                <p class="topic">
+                    <strong>Topic:</strong> {{ plan[2] }}
+                </p>
+
+                <div class="study-info">
+                    <div class="info-item">
+                        📅 {{ plan[3] }}
+                    </div>
+
+                    <div class="info-item">
+                        ⏰ {{ plan[4] }}
+                    </div>
+                </div>
+
+                {% if plan[5] == 1 %}
+
+                    <p class="completed">
+                        ✓ Completed Successfully
+                    </p>
+
+                {% else %}
+
+                    <p class="pending">
+                        ● Pending
+                    </p>
+
+                {% endif %}
+
+                <div class="actions">
+
+                    {% if plan[5] != 1 %}
+
+                    <form method="POST" action="/study">
+                        <input type="hidden" name="plan_id"
+                               value="{{ plan[0] }}">
+
+                        <button type="submit" name="action"
+                                value="complete" class="complete-btn">
+                            ✓ Mark Complete
+                        </button>
+                    </form>
+
+                    {% endif %}
+
+                    <form method="POST" action="/study">
+                        <input type="hidden" name="plan_id"
+                               value="{{ plan[0] }}">
+
+                        <button type="submit" name="action"
+                                value="delete" class="delete-btn">
+                            🗑 Delete
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <h3>🌱 No Study Plans Yet!</h3>
+                <p>Create your first study plan and start learning.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <a href="/dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

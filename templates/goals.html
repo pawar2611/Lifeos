@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOS | Goal Tracker</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0d0b19;
+    --panel: #171329;
+    --panel-light: #201a38;
+    --purple: #a88bff;
+    --lavender: #d8caff;
+    --muted: #a49bbd;
+    --white: #f8f6ff;
+    --border: rgba(190, 165, 255, 0.14);
+    --green: #80e0b0;
+    --red: #ff8298;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at 10% 5%, rgba(125, 91, 210, .17), transparent 30%),
+        radial-gradient(circle at 90% 35%, rgba(95, 75, 170, .12), transparent 28%),
+        var(--bg);
+    color: var(--white);
+    padding: 30px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1180px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    margin-bottom: 32px;
+    background: linear-gradient(120deg, #241a43, #38265e, #211b3b);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .22);
+}
+
+.header::after {
+    content: "🦋";
+    position: absolute;
+    right: 55px;
+    top: 20px;
+    font-size: 85px;
+    opacity: .17;
+    transform: rotate(-12deg);
+}
+
+.header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+    letter-spacing: -.5px;
+}
+
+.header p {
+    color: #d0c3ee;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.header-tag {
+    display: inline-block;
+    padding: 7px 13px;
+    margin-bottom: 17px;
+    background: rgba(190, 165, 255, .13);
+    color: #d8caff;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* SECTION TITLES */
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    margin: 30px 0 18px;
+    color: var(--white);
+}
+
+.section-title span {
+    color: var(--purple);
+}
+
+/* ANALYTICS */
+
+.analytics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 17px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    background: linear-gradient(145deg, #1e1933, #171329);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    transition: .25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(185, 158, 255, .4);
+    box-shadow: 0 12px 30px rgba(100, 75, 180, .12);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.stat-card h2 {
+    color: var(--lavender);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.stat-icon {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+/* GENERAL CARDS */
+
+.card, .goal-card {
+    background: linear-gradient(145deg, #1b1730, #151225);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 27px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+}
+
+/* FORMS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+label {
+    color: #d5cbed;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    background: #100e1e;
+    color: var(--white);
+    border: 1px solid rgba(190, 165, 255, .17);
+    border-radius: 11px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(168, 139, 255, .12);
+}
+
+input::placeholder {
+    color: #77708d;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+button {
+    border: none;
+    padding: 12px 19px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9878f0, #7655cf);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(137, 103, 226, .25);
+}
+
+.add-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    font-size: 14px;
+}
+
+/* GOAL CARD */
+
+.goal-card {
+    padding: 27px;
+    transition: .25s;
+}
+
+.goal-card:hover {
+    border-color: rgba(168, 139, 255, .3);
+}
+
+.goal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.goal-heading h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    color: var(--lavender);
+    overflow-wrap: anywhere;
+}
+
+.goal-heading strong {
+    color: var(--green);
+    font-size: 13px;
+    background: rgba(128, 224, 176, .09);
+    border: 1px solid rgba(128, 224, 176, .17);
+    padding: 8px 13px;
+    border-radius: 30px;
+}
+
+/* DETAILS */
+
+.goal-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.detail-box {
+    background: #100e1e;
+    border: 1px solid rgba(190, 165, 255, .1);
+    padding: 16px;
+    border-radius: 13px;
+}
+
+.detail-box small {
+    color: var(--muted);
+    display: block;
+    margin-bottom: 9px;
+    font-size: 12px;
+}
+
+.detail-box strong {
+    color: #e4d9ff;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* PROGRESS */
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 11px;
+    color: #d9d0eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.progress-heading span:last-child {
+    color: var(--purple);
+}
+
+progress {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 11px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #302847;
+    margin-bottom: 8px;
+}
+
+progress::-webkit-progress-bar {
+    background: #302847;
+    border-radius: 20px;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #8063d5, #c0a5ff);
+    border-radius: 20px;
+}
+
+progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #8063d5, #c0a5ff);
+    border-radius: 20px;
+}
+
+/* REMINDER */
+
+.reminder {
+    background: rgba(168, 139, 255, .08);
+    border: 1px solid rgba(168, 139, 255, .17);
+    border-left: 4px solid var(--purple);
+    padding: 17px;
+    border-radius: 12px;
+    margin: 22px 0;
+    color: #d8caff;
+}
+
+.reminder h4 {
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.reminder p {
+    color: #bcb0d7;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* SUB SECTIONS */
+
+.sub-section {
+    border-top: 1px solid var(--border);
+    padding-top: 23px;
+    margin-top: 23px;
+}
+
+.sub-section h4 {
+    margin-bottom: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    color: var(--lavender);
+}
+
+.inline-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.inline-form input {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 300px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    background: #28213f;
+    color: var(--lavender);
+    font-weight: 700;
+}
+
+td {
+    color: #d0c7e2;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+.danger {
+    background: linear-gradient(135deg, #d96882, #b94b69);
+}
+
+.danger:hover {
+    background: #c65370;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 10px 0 25px;
+    text-decoration: none;
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.back-link:hover {
+    color: white;
+    transform: translateX(-3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    body {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 27px 22px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .header::after {
+        right: 15px;
+        top: 15px;
+        font-size: 55px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card, .goal-card {
+        padding: 19px;
+    }
+
+    .goal-heading h3 {
+        font-size: 18px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <span class="header-tag">LIFEOS • PERSONAL GROWTH</span>
+        <h1>🎯 My Goal Tracker</h1>
+        <p>Dream big, save smart and turn your goals into reality.</p>
+    </div>
+
+    <h2 class="section-title">📊 <span>Goal</span> Analytics</h2>
+
+    <div class="analytics">
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <p>Total Goals</p>
+            <h2>{{ total_goals }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <p>Total Target Amount</p>
+            <h2>₹{{ "%.2f"|format(total_target_amount) }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏦</div>
+            <p>Total Savings</p>
+            <h2>₹{{ "%.2f"|format(total_savings) }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📉</div>
+            <p>Remaining Amount</p>
+            <h2>₹{{ "%.2f"|format(remaining_amount) }}</h2>
+        </div>
+    </div>
+
+    <h2 class="section-title">✨ <span>Create</span> a New Goal</h2>
+
+    <div class="card">
+        <form method="POST" action="/goals">
+            <input type="hidden" name="action" value="add">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Goal Name</label>
+                    <input type="text" name="goal_name"
+                           placeholder="Example: Buy a Laptop" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Target Amount (₹)</label>
+                    <input type="number" name="target_amount"
+                           min="1" step="0.01"
+                           placeholder="Enter target amount" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Savings (₹)</label>
+                    <input type="number" name="current_savings"
+                           min="0" step="0.01" value="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Target Date</label>
+                    <input type="date" name="target_date" required>
+                </div>
+            </div>
+
+            <button type="submit" class="add-button">＋ Add New Goal</button>
+        </form>
+    </div>
+
+    <h2 class="section-title">🌟 <span>My</span> Goals</h2>
+
+    {% if goals %}
+        {% for goal in goals %}
+
+        <div class="goal-card">
+
+            <div class="goal-heading">
+                <h3>🎯 {{ goal[1] }}</h3>
+                {% set progress = (goal[3] / goal[2] * 100) if goal[2] > 0 else 0 %}
+                <strong>{{ "%.1f"|format(progress) }}% Completed</strong>
+            </div>
+
+            <div class="goal-details">
+                <div class="detail-box">
+                    <small>Target Amount</small>
+                    <strong>₹{{ "%.2f"|format(goal[2]) }}</strong>
+                </div>
+
+                <div class="detail-box">
+                    <small>Current Savings</small>
+                    <strong>₹{{ "%.2f"|format(goal[3]) }}</strong>
+                </div>
+
+                <div class="detail-box">
+                    <small>Target Date</small>
+                    <strong>{{ goal[4] }}</strong>
+                </div>
+
+                <div class="detail-box">
+                    <small>Remaining Amount</small>
+                    <strong>₹{{ "%.2f"|format([goal[2] - goal[3], 0]|max) }}</strong>
+                </div>
+            </div>
+
+            <div class="progress-heading">
+                <span>Goal Progress</span>
+                <span>{{ "%.1f"|format(progress) }}%</span>
+            </div>
+
+            <progress value="{{ [progress, 100]|min }}" max="100"></progress>
+
+            <div class="reminder">
+                <h4>⏰ Deadline Reminder</h4>
+
+                {% set target = goal[4]|string %}
+                {% set completed = goal[3] >= goal[2] %}
+
+                {% if completed %}
+                    <p>🎉 Congratulations! Your goal is completed.</p>
+                {% elif target < today %}
+                    <p>⚠️ Deadline Overdue! Your target date has passed.</p>
+                {% elif target == today %}
+                    <p>🔔 Today is your goal deadline!</p>
+                {% else %}
+                    <p>📅 Your goal deadline is {{ target }}.</p>
+                {% endif %}
+            </div>
+
+            <div class="sub-section">
+                <h4>💰 Update Savings</h4>
+
+                <form method="POST" action="/goals" class="inline-form">
+                    <input type="hidden" name="action" value="update_savings">
+                    <input type="hidden" name="goal_id" value="{{ goal[0] }}">
+
+                    <input type="number" name="new_savings"
+                           placeholder="Enter new savings amount"
+                           min="0.01" step="0.01" required>
+
+                    <button type="submit">＋ Add Savings</button>
+                </form>
+            </div>
+
+            <div class="sub-section">
+                <h4>📜 Savings History</h4>
+
+                {% set history = goal_histories[goal[0]] %}
+
+                {% if history %}
+                    <div class="table-wrapper">
+                        <table>
+                            <tr>
+                                <th>Amount Saved</th>
+                                <th>Date</th>
+                            </tr>
+
+                            {% for record in history %}
+                            <tr>
+                                <td>₹{{ "%.2f"|format(record[0]) }}</td>
+                                <td>{{ record[1] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="empty">No savings history available yet.</p>
+                {% endif %}
+            </div>
+
+            <div class="sub-section">
+                <h4>✏️ Edit Goal</h4>
+
+                <form method="POST" action="/goals">
+                    <input type="hidden" name="action" value="edit">
+                    <input type="hidden" name="goal_id" value="{{ goal[0] }}">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Goal Name</label>
+                            <input type="text" name="goal_name"
+                                   value="{{ goal[1] }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Target Amount (₹)</label>
+                            <input type="number" name="target_amount"
+                                   value="{{ goal[2] }}" min="1"
+                                   step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Target Date</label>
+                            <input type="date" name="target_date"
+                                   value="{{ goal[4] }}" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" style="margin-top:18px;">
+                        Save Changes
+                    </button>
+                </form>
+            </div>
+
+            <div class="sub-section">
+                <form method="POST" action="/goals"
+                      onsubmit="return confirm('Are you sure you want to delete this goal?');">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="goal_id" value="{{ goal[0] }}">
+
+                    <button type="submit" class="danger">🗑 Delete Goal</button>
+                </form>
+            </div>
+
+        </div>
+
+        {% endfor %}
+    {% else %}
+        <div class="card empty">
+            <h3>🌱 No Goals Added Yet</h3>
+            <p>Start by adding your first goal above!</p>
+        </div>
+    {% endif %}
+
+    <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+
+</div>
+</body>
+</html>

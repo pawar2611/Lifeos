@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeOS | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <h2>LifeOS</h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="/dashboard" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="/tasks" class="nav-link">
+                <span>✓</span> Daily Tasks
+            </a>
+
+            <a href="/study" class="nav-link">
+                <span>▤</span> Study Planner
+            </a>
+
+            <a href="/expenses" class="nav-link">
+                <span>₹</span> Expense Tracker
+            </a>
+
+            <a href="/income" class="nav-link">
+                <span>↗</span> Income Tracker
+            </a>
+
+            <a href="/goals" class="nav-link">
+                <span>◎</span> Goal Tracker
+            </a>
+
+            <a href="/documents" class="nav-link">
+                <span>▣</span> Digital Locker
+            </a>
+
+            <a href="/ai-assistant" class="nav-link">
+                <span>✧</span> AI Life Assistant
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                <span>✧</span>
+                <p>Small steps every day lead to big changes.</p>
+            </div>
+
+            <a href="/logout" class="logout-link">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="top-label">YOUR PERSONAL SPACE</p>
+                <h1>My Dashboard</h1>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">◈</div>
+                <span>My LifeOS</span>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+
+                <p class="welcome-label">
+                    ✦ WELCOME TO YOUR SPACE
+                </p>
+
+                <h2>
+                    Welcome to LifeOS!
+                    <span>✧</span>
+                </h2>
+
+                <p>
+                    Your Life, One Platform.
+                    Organize your day, manage your goals
+                    and make every day meaningful.
+                </p>
+
+                <a href="#features" class="explore-button">
+                    Explore Your LifeOS →
+                </a>
+
+            </div>
+
+
+            <!-- 3D CRYSTAL DESIGN -->
+            <div class="welcome-art">
+
+                <div class="crystal-orbit orbit-a"></div>
+
+                <div class="crystal-orbit orbit-b"></div>
+
+                <div class="art-circle">
+                    <span></span>
+                </div>
+
+                <div class="art-small-circle">✦</div>
+
+                <div class="crystal-spark spark-a">✧</div>
+
+                <div class="crystal-spark spark-b">✦</div>
+
+                <div class="crystal-spark spark-c">·</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="top-label">YOUR LIFE, ORGANIZED</p>
+
+                    <h2>Everything in One Place</h2>
+
+                    <p class="section-description">
+                        Choose a space and get things done.
+                    </p>
+                </div>
+
+                <span class="feature-count">07 MODULES</span>
+
+            </div>
+
+
+            <!-- FEATURE CARDS -->
+            <div class="feature-grid">
+
+                <a href="/tasks" class="feature-card card-purple">
+
+                    <div class="card-icon">📅</div>
+
+                    <span class="card-arrow">↗</span>
+
+                    <h3>Daily Tasks</h3>
+
+                    <p>
+                        Organize your daily activities,
+                        pending tasks and reminders.
+                    </p>
+
+                    <span class="card-link">Open Tasks →</span>
+
+                </a>
+
+
+                <a href="/study" class="feature-card card-pink">
+
+                    <div class="card-icon">📚</div>
+
+                    <span class="card-arrow">↗</span>
+
+                    <h3>Study Planner</h3>
+
+                    <p>
+                        Plan study sessions, manage subjects
+                        and track your progress.
+                    </p>
+
+                    <span class="card-link">Open Planner →</span>
+
+                </a>
+
+
+                <a href="/expenses" class="feature-card card-blue">
+
+                    <div class="card-icon">💰</div>
+
+                    <span class="card-arrow">↗</span>
+
+                    <h3>Expense Tracker</h3>
+
+                    <p>
+                        Record expenses, manage your budget
+                        and monitor spending.
+                    </p>
+
+                    <span class="card-link">Track Expenses →</span>
+
+                </a>
+
+
+                <a href="/income" class="feature-card card-green">
+
+                    <div class="card-icon">💵</div>
+
+                    <span class="card-arrow">↗</span>
+
+                    <h3>Income Tracker</h3>
+
+                    <p>
+                        Manage your income and understand
+                        your monthly savings.
+                    </p>
+
+                    <span class="card-link">Track Income →</span>
+
+                </a>
+
+
+                <a href="/goals" class="feature-card card-yellow">
+
+                    <div class="card-icon">🎯</div>
+
+                    <span class="card-arrow">↗</span>
+
+                    <h3>Goal Tracker</h3>
+
+                    <p>
+                        Set meaningful goals, update savings
+                        and track achievements.
+                    </p>
+
+                    <span class="card-link">View Goals →</span>
+
+                </a>
+
+
+                <a href="/documents" class="feature-card card-lavender">
+
+                    <div class="card-icon">📁</div>
+
+                    <span class="card-arrow">↗</span>
+
+                    <h3>My Digital Locker</h3>
+
+                    <p>
+                        Keep your important personal and
+                        academic documents organized.
+                    </p>
+
+                    <span class="card-link">Open Locker →</span>
+
+                </a>
+
+
+                <!-- AI LIFE ASSISTANT -->
+                <a href="{{ url_for('ai_assistant') }}"
+                   class="feature-card card-purple">
+
+                    <div class="card-icon">🦋</div>
+
+                    <span class="card-arrow">↗</span>
+
+                    <h3>AI Life Assistant</h3>
+
+                    <p>
+                        Get AI-powered guidance for daily planning,
+                        studies, productivity and career.
+                    </p>
+
+                    <span class="card-link">Chat with AI →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>
+                Made with care
+                <span>♥</span>
+                | LifeOS — Your Life, One Platform
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LifeOS brings your daily tasks, study planning, finances, goals and important documents together in one organized platform.">
+    <title>LifeOS | Your Life. Better Organized.</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+
+    <style>
+        /* HOLOGRAPHIC BUTTERFLY */
+        .butterfly-stage {
+            position: relative;
+            width: 100%;
+            min-height: 510px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+            overflow: hidden;
+        }
+
+        .butterfly-glow {
+            position: absolute;
+            width: 310px;
+            height: 310px;
+            background: radial-gradient(circle,
+                rgba(157, 110, 255, .32),
+                rgba(91, 65, 180, .12) 50%,
+                transparent 72%);
+            filter: blur(25px);
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        .butterfly {
+            position: relative;
+            width: 290px;
+            height: 280px;
+            transform-style: preserve-3d;
+            animation: butterflyFloat 5s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .wing {
+            position: absolute;
+            top: 45px;
+            width: 135px;
+            height: 190px;
+            transform-style: preserve-3d;
+            transform-origin: center right;
+            animation: wingFlap 2.2s ease-in-out infinite;
+        }
+
+        .wing-left {
+            left: 10px;
+            border-radius: 85% 15% 70% 30%;
+            transform: rotate(-24deg);
+            background:
+                linear-gradient(135deg,
+                    rgba(210, 180, 255, .95),
+                    rgba(132, 85, 255, .72) 45%,
+                    rgba(54, 214, 255, .45));
+            border: 2px solid rgba(220, 195, 255, .85);
+            box-shadow:
+                inset 0 0 25px rgba(255,255,255,.4),
+                0 0 25px rgba(161, 108, 255, .65);
+        }
+
+        .wing-right {
+            right: 10px;
+            border-radius: 15% 85% 30% 70%;
+            transform-origin: center left;
+            transform: rotate(24deg) scaleX(-1);
+            background:
+                linear-gradient(135deg,
+                    rgba(210, 180, 255, .95),
+                    rgba(132, 85, 255, .72) 45%,
+                    rgba(54, 214, 255, .45));
+            border: 2px solid rgba(220, 195, 255, .85);
+            box-shadow:
+                inset 0 0 25px rgba(255,255,255,.4),
+                0 0 25px rgba(161, 108, 255, .65);
+        }
+
+        .wing::before,
+        .wing::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: inherit;
+            inset: 15px;
+        }
+
+        .wing::after {
+            inset: 35px 25px;
+            border-color: rgba(112, 231, 255, .7);
+        }
+
+        .wing-pattern {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border: 2px solid rgba(255,255,255,.65);
+            border-radius: 50%;
+            bottom: 25px;
+            left: 38px;
+            box-shadow: 0 0 18px rgba(89, 223, 255, .8);
+        }
+
+        .butterfly-body {
+            position: absolute;
+            width: 12px;
+            height: 145px;
+            left: 139px;
+            top: 68px;
+            border-radius: 50%;
+            background: linear-gradient(
+                90deg, #a78bfa, #ffffff, #60d9ff
+            );
+            box-shadow: 0 0 20px #a78bfa;
+            z-index: 5;
+        }
+
+        .antenna {
+            position: absolute;
+            width: 35px;
+            height: 40px;
+            top: 35px;
+            border-top: 2px solid #d8c7ff;
+            border-radius: 50%;
+        }
+
+        .antenna-left {
+            left: 120px;
+            transform: rotate(-35deg);
+        }
+
+        .antenna-right {
+            left: 140px;
+            transform: rotate(35deg);
+        }
+
+        .butterfly-orbit {
+            position: absolute;
+            width: 400px;
+            height: 170px;
+            border: 1px solid rgba(177, 143, 255, .35);
+            border-radius: 50%;
+            transform: rotate(-25deg);
+            animation: orbitSpin 12s linear infinite;
+        }
+
+        .butterfly-orbit.two {
+            width: 350px;
+            height: 230px;
+            transform: rotate(55deg);
+            border-color: rgba(90, 220, 255, .25);
+            animation-direction: reverse;
+        }
+
+        .butterfly-particle {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #bca4ff;
+            box-shadow: 0 0 15px #a98bff;
+            animation: particleFloat 4s ease-in-out infinite;
+        }
+
+        .p1 { top: 18%; left: 22%; }
+        .p2 { top: 25%; right: 20%; animation-delay: 1s; }
+        .p3 { bottom: 22%; left: 18%; animation-delay: 2s; }
+        .p4 { bottom: 18%; right: 24%; animation-delay: .5s; }
+        .p5 { top: 50%; left: 8%; animation-delay: 1.5s; }
+
+        .butterfly-caption {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #c9b9f5;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        @keyframes wingFlap {
+            0%, 100% { transform: rotateY(0deg) rotateZ(-8deg); }
+            50% { transform: rotateY(55deg) rotateZ(-8deg); }
+        }
+
+        @keyframes butterflyFloat {
+            0%, 100% { transform: translateY(0) rotateY(-8deg); }
+            50% { transform: translateY(-22px) rotateY(8deg); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: .55; transform: scale(.9); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        @keyframes orbitSpin {
+            from { rotate: 0deg; }
+            to { rotate: 360deg; }
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(0); opacity: .4; }
+            50% { transform: translateY(-22px); opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .butterfly, .wing, .butterfly-glow,
+            .butterfly-orbit, .butterfly-particle {
+                animation: none !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .butterfly-stage { min-height: 420px; }
+            .butterfly { transform: scale(.85); }
+        }
+
+        @media (max-width: 500px) {
+            .butterfly-stage { min-height: 350px; }
+            .butterfly { transform: scale(.7); }
+            .butterfly-orbit { width: 280px; }
+            .butterfly-orbit.two { width: 250px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <a href="/" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LifeOS<span class="logo-dot">.</span></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </div>
+
+    <div class="nav-actions">
+        <a href="/login" class="login-link">Log in</a>
+        <a href="/register" class="nav-button">Get Started ↗</a>
+    </div>
+</nav>
+
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="live-dot"></span>
+            YOUR PERSONAL PRODUCTIVITY & LIFE MANAGEMENT PLATFORM
+        </div>
+
+        <h1>
+            Bring Every Part<br>
+            of Your Life<br>
+            <span>Together.</span>
+        </h1>
+
+        <p class="hero-description">
+            LifeOS gives you one organized space to manage
+            your daily tasks, academic plans, personal finances,
+            goals and important documents.
+            Plan smarter, stay organized and make progress every day.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/register" class="primary-button">
+                Get Started <span>↗</span>
+            </a>
+
+            <a href="#features" class="secondary-button">
+                Explore Features ↓
+            </a>
+        </div>
+
+        <div class="hero-note">
+            <span>✦</span>
+            One platform. Multiple possibilities. A more organized you.
+        </div>
+
+    </div>
+
+
+    <!-- HOLOGRAPHIC BUTTERFLY -->
+    <div class="butterfly-stage">
+
+        <div class="butterfly-glow"></div>
+
+        <div class="butterfly-orbit"></div>
+        <div class="butterfly-orbit two"></div>
+
+        <span class="butterfly-particle p1"></span>
+        <span class="butterfly-particle p2"></span>
+        <span class="butterfly-particle p3"></span>
+        <span class="butterfly-particle p4"></span>
+        <span class="butterfly-particle p5"></span>
+
+        <div class="butterfly">
+
+            <div class="wing wing-left">
+                <span class="wing-pattern"></span>
+            </div>
+
+            <div class="wing wing-right">
+                <span class="wing-pattern"></span>
+            </div>
+
+            <div class="butterfly-body"></div>
+
+            <div class="antenna antenna-left"></div>
+            <div class="antenna antenna-right"></div>
+
+        </div>
+
+        <div class="butterfly-caption">
+            PLAN • FOCUS • GROW
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRUST / BENEFITS STRIP -->
+<section class="trust-strip">
+    <span>DAILY PRODUCTIVITY</span>
+    <i>✦</i>
+    <span>ACADEMIC PLANNING</span>
+    <i>✦</i>
+    <span>FINANCIAL TRACKING</span>
+    <i>✦</i>
+    <span>PERSONAL GROWTH</span>
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+
+        <span class="section-label">✦ WHAT YOU CAN DO WITH LIFEOS</span>
+
+        <h2>
+            Everything You Need.<br>
+            <span>All in One Place.</span>
+        </h2>
+
+        <p>
+            Your everyday essentials, brought together in one
+            simple and organized platform.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <article class="feature-card feature-lavender">
+            <div class="feature-icon">📅</div>
+            <h3>Daily Task Manager</h3>
+            <p>
+                Plan your day, prioritize important activities
+                and keep track of completed tasks.
+            </p>
+            <span class="feature-number">01</span>
+        </article>
+
+
+        <article class="feature-card feature-pink">
+            <div class="feature-icon">📚</div>
+            <h3>Smart Study Planner</h3>
+            <p>
+                Organize subjects, schedule study sessions
+                and monitor your academic progress.
+            </p>
+            <span class="feature-number">02</span>
+        </article>
+
+
+        <article class="feature-card feature-blue">
+            <div class="feature-icon">💳</div>
+            <h3>Expense Manager</h3>
+            <p>
+                Record daily expenses, organize spending
+                and understand your spending habits.
+            </p>
+            <span class="feature-number">03</span>
+        </article>
+
+
+        <article class="feature-card feature-peach">
+            <div class="feature-icon">💰</div>
+            <h3>Income Manager</h3>
+            <p>
+                Maintain income records, track your earnings
+                and keep your financial information organized.
+            </p>
+            <span class="feature-number">04</span>
+        </article>
+
+
+        <article class="feature-card feature-mint">
+            <div class="feature-icon">🎯</div>
+            <h3>Personal Goal Tracker</h3>
+            <p>
+                Set meaningful goals, define targets,
+                track savings and measure your progress.
+            </p>
+            <span class="feature-number">05</span>
+        </article>
+
+
+        <article class="feature-card feature-purple">
+            <div class="feature-icon">📁</div>
+            <h3>Digital Document Locker</h3>
+            <p>
+                Store and organize important documents
+                in one convenient place for easy access.
+            </p>
+            <span class="feature-number">06</span>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-decoration">L</div>
+
+    <div class="about-content">
+
+        <span class="section-label">
+            ✦ ABOUT LIFEOS
+        </span>
+
+        <h2>
+            Less Chaos.<br>
+            <span>More Clarity.</span>
+        </h2>
+
+        <p>
+            LifeOS is designed to simplify the way you manage
+            your everyday life.
+
+            From academic responsibilities and daily tasks
+            to personal finances, goals and important documents,
+            LifeOS brings your essential activities together
+            through one organized platform.
+
+            Our goal is simple: help you spend less time
+            managing scattered information and more time
+            focusing on what matters.
+        </p>
+
+        <a href="/register" class="primary-button">
+            Explore LifeOS ↗
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+
+    <span class="section-label">
+        ✦ GET STARTED WITH LIFEOS
+    </span>
+
+    <h2>
+        Your Goals Deserve<br>
+        <span>A Better Plan.</span>
+    </h2>
+
+    <p>
+        Take the first step towards a more organized routine.
+        Create your account and bring your everyday activities
+        together with LifeOS.
+    </p>
+
+    <a href="/register" class="primary-button">
+        Create Your Free Account ↗
+    </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <a href="/" class="logo">
+        <span class="logo-icon">L</span>
+        <span>LifeOS<span class="logo-dot">.</span></span>
+    </a>
+
+    <p>Your Life. Better Organized.</p>
+
+    <span class="footer-credit">
+        Designed & Developed by Shivani ✦
+    </span>
+
+    <small>
+        © 2026 LifeOS. All rights reserved.
+    </small>
+
+</footer>
+
+</body>
+</html>

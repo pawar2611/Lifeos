@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOS - Income Tracker</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #0c0a18;
+    --panel: #171329;
+    --card: #211b38;
+    --purple: #a98bff;
+    --light-purple: #d7c8ff;
+    --muted: #aaa2c5;
+    --white: #ffffff;
+    --green: #75d6ae;
+    --red: #ff8299;
+    --border: rgba(190, 165, 255, 0.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 18px;
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(circle at 10% 10%, #33215b 0, transparent 32%),
+        radial-gradient(circle at 90% 85%, #261c50 0, transparent 35%),
+        var(--bg);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    padding: 32px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #29204a, #47316e);
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.top-label {
+    color: var(--light-purple);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 31px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #d0c5e9;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.card {
+    background: rgba(23, 19, 41, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 27px;
+    margin-bottom: 23px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.section-title {
+    color: var(--light-purple);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.summary-item {
+    padding: 22px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #25203e, #19152c);
+    border: 1px solid var(--border);
+    transition: 0.25s;
+}
+
+.summary-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(169,139,255,0.45);
+}
+
+.summary-item .label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.summary-item h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.income-color {
+    color: var(--green);
+}
+
+.expense-color {
+    color: var(--red);
+}
+
+.savings-box {
+    margin-top: 16px;
+    padding: 24px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #34265a, #543b83);
+    border: 1px solid rgba(190,165,255,0.3);
+}
+
+.savings-box p {
+    color: #ded3ff;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.savings-box h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    overflow-wrap: anywhere;
+}
+
+.income-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    background: #100e20;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+}
+
+select option {
+    background: #171329;
+    color: white;
+}
+
+input:focus, select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(169,139,255,0.12);
+}
+
+input::placeholder {
+    color: #817a9d;
+}
+
+input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.submit-area {
+    grid-column: 1 / -1;
+}
+
+button {
+    padding: 12px 17px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #8d6bea, #b18bff);
+    color: white;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background: #292044;
+    color: var(--light-purple);
+    padding: 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+td {
+    padding: 15px;
+    font-size: 12px;
+    color: #d2cbe5;
+    border-top: 1px solid var(--border);
+}
+
+tr:hover td {
+    background: rgba(169,139,255,0.05);
+}
+
+.amount {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.delete-btn {
+    background: rgba(255,100,130,0.13);
+    border: 1px solid rgba(255,100,130,0.3);
+    color: var(--red);
+    padding: 9px 13px;
+}
+
+.delete-btn:hover {
+    background: rgba(255,100,130,0.23);
+}
+
+.empty-state {
+    padding: 35px 20px;
+    text-align: center;
+    background: rgba(169,139,255,0.06);
+    border: 1px dashed var(--border);
+    border-radius: 13px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 8px 0 25px;
+    color: var(--light-purple);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    color: white;
+    transform: translateX(-3px);
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 18px 10px;
+    }
+
+    .header, .card {
+        padding: 21px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .income-form {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-area {
+        grid-column: auto;
+    }
+
+    .summary-item h3 {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="top-label">LIFEOS · PERSONAL FINANCE</div>
+        <h1>🦋 Monthly Income Tracker</h1>
+        <p>Track your earnings, understand your expenses and manage your savings smartly.</p>
+    </div>
+
+    <!-- INCOME SUMMARY -->
+    <div class="card">
+
+        <h2 class="section-title">📊 Income Summary</h2>
+
+        <div class="summary-grid">
+
+            <div class="summary-item">
+                <p class="label">💰 Total Income</p>
+                <h3 class="income-color">
+                    ₹{{ "%.2f"|format(total_income) }}
+                </h3>
+            </div>
+
+            <div class="summary-item">
+                <p class="label">📅 Monthly Income</p>
+                <h3 class="income-color">
+                    ₹{{ "%.2f"|format(monthly_income) }}
+                </h3>
+            </div>
+
+            <div class="summary-item">
+                <p class="label">💸 Total Expenses</p>
+                <h3 class="expense-color">
+                    ₹{{ "%.2f"|format(total_expenses) }}
+                </h3>
+            </div>
+
+            <div class="summary-item">
+                <p class="label">📉 Monthly Expenses</p>
+                <h3 class="expense-color">
+                    ₹{{ "%.2f"|format(monthly_expenses) }}
+                </h3>
+            </div>
+
+        </div>
+
+        <div class="savings-box">
+            <p>✨ Remaining Savings</p>
+            <h2>₹{{ "%.2f"|format(remaining_savings) }}</h2>
+        </div>
+
+    </div>
+
+    <!-- ADD NEW INCOME -->
+    <div class="card">
+
+        <h2 class="section-title">➕ Add New Income</h2>
+
+        <form method="POST" action="/income" class="income-form">
+
+            <input type="hidden" name="action" value="add">
+
+            <div class="field">
+                <label>💼 Income Name</label>
+                <input type="text" name="title"
+                       placeholder="e.g. Salary" required>
+            </div>
+
+            <div class="field">
+                <label>📂 Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Business">Business</option>
+                    <option value="Freelancing">Freelancing</option>
+                    <option value="Pocket Money">Pocket Money</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>💵 Amount (₹)</label>
+                <input type="number" name="amount"
+                       step="0.01" min="0.01" placeholder="Enter amount" required>
+            </div>
+
+            <div class="field">
+                <label>📅 Income Date</label>
+                <input type="date" name="income_date" required>
+            </div>
+
+            <div class="field">
+                <label>💳 Payment Method</label>
+                <select name="payment_method" required>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="submit-area">
+                <button type="submit" class="add-btn">
+                    + Add Income
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- INCOME RECORDS -->
+    <div class="card">
+
+        <h2 class="section-title">📋 My Income Records</h2>
+
+        {% if incomes %}
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Income Name</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Payment Method</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in incomes %}
+
+                    <tr>
+                        <td>{{ item[1] }}</td>
+                        <td>{{ item[2] }}</td>
+                        <td class="amount">
+                            ₹{{ "%.2f"|format(item[3]) }}
+                        </td>
+                        <td>{{ item[4] }}</td>
+                        <td>{{ item[5] }}</td>
+
+                        <td>
+                            <form method="POST" action="/income">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="income_id" value="{{ item[0] }}">
+
+                                <button type="submit" class="delete-btn">
+                                    Delete 🗑️
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>🌱 No Income Records Yet!</h3>
+            <p>Add your first income record to start tracking your money.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <a href="/dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

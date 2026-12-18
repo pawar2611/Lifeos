@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOS AI Assistant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #100d20;
+    color: white;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    color: #c9aaff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.back, .new-chat {
+    text-decoration: none;
+    color: #d8c8ff;
+    background: #251d3d;
+    padding: 11px 18px;
+    border-radius: 12px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    color: #e1d4ff;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #aaa1c2;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.mode {
+    background: #211a35;
+    border: 1px solid #393052;
+    padding: 17px 8px;
+    border-radius: 14px;
+    text-align: center;
+    color: #c9bfdc;
+    cursor: pointer;
+}
+
+.mode input {
+    display: none;
+}
+
+.mode span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.mode:has(input:checked) {
+    background: #453166;
+    border-color: #b18aff;
+    color: white;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.sidebar {
+    background: #1c1730;
+    border: 1px solid #393052;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.sidebar h3 {
+    color: #e1d4ff;
+    margin-bottom: 17px;
+}
+
+.new-chat {
+    display: block;
+    text-align: center;
+    margin-bottom: 18px;
+    background: #453166;
+}
+
+.chat-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    background: #29213f;
+    border-radius: 11px;
+    padding: 10px;
+}
+
+.chat-title {
+    color: #ddd2f5;
+    text-decoration: none;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.delete-btn {
+    background: #613044;
+    color: white;
+    border: none;
+    padding: 7px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-all {
+    width: 100%;
+    background: #613044;
+    margin-top: 15px;
+    padding: 10px;
+}
+
+.empty-history {
+    color: #9990ad;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.chat-area {
+    min-width: 0;
+}
+
+.chat-box {
+    background: #1c1730;
+    border: 1px solid #393052;
+    border-radius: 20px;
+    padding: 25px;
+    min-height: 380px;
+    margin-bottom: 20px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 75px 10px;
+}
+
+.welcome span {
+    font-size: 50px;
+}
+
+.welcome h2 {
+    color: #d8c5ff;
+    margin: 15px 0;
+}
+
+.welcome p {
+    color: #aaa1c2;
+    line-height: 1.7;
+}
+
+.message {
+    padding: 17px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    background: #392b5b;
+    margin-left: 10%;
+}
+
+.ai-message {
+    background: #29213f;
+    margin-right: 5%;
+}
+
+.message strong {
+    display: block;
+    color: #c9aaff;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    background: #1c1730;
+    border: 1px solid #393052;
+    border-radius: 18px;
+    padding: 17px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+}
+
+textarea::placeholder {
+    color: #8f86a8;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.hint {
+    color: #9188a8;
+    font-size: 12px;
+}
+
+button {
+    background: linear-gradient(135deg, #a982ff, #7552c9);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media(max-width: 850px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .modes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    body {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">LifeOS.</div>
+        <a href="/dashboard" class="back">← Dashboard</a>
+    </header>
+
+    <section class="heading">
+        <h1>🦋 LifeOS AI Assistant</h1>
+        <p>Each AI mode has its own separate chat history.</p>
+    </section>
+
+    <div class="modes">
+
+        <label class="mode">
+            <input type="radio" name="mode_selector"
+                   value="general"
+                   {% if selected_mode == 'general' %}checked{% endif %}
+                   onchange="changeMode(this.value)">
+            <span>💬</span>
+            General AI
+        </label>
+
+        <label class="mode">
+            <input type="radio" name="mode_selector"
+                   value="tasks"
+                   {% if selected_mode == 'tasks' %}checked{% endif %}
+                   onchange="changeMode(this.value)">
+            <span>📅</span>
+            Smart Tasks
+        </label>
+
+        <label class="mode">
+            <input type="radio" name="mode_selector"
+                   value="study"
+                   {% if selected_mode == 'study' %}checked{% endif %}
+                   onchange="changeMode(this.value)">
+            <span>📚</span>
+            Study AI
+        </label>
+
+        <label class="mode">
+            <input type="radio" name="mode_selector"
+                   value="finance"
+                   {% if selected_mode == 'finance' %}checked{% endif %}
+                   onchange="changeMode(this.value)">
+            <span>💰</span>
+            Finance AI
+        </label>
+
+        <label class="mode">
+            <input type="radio" name="mode_selector"
+                   value="goals"
+                   {% if selected_mode == 'goals' %}checked{% endif %}
+                   onchange="changeMode(this.value)">
+            <span>🎯</span>
+            Goal AI
+        </label>
+
+    </div>
+
+    <div class="workspace">
+
+        <aside class="sidebar">
+
+            <h3>💬 Chat History</h3>
+
+            <a class="new-chat"
+               href="{{ url_for('ai_assistant', mode=selected_mode) }}">
+                + New Chat
+            </a>
+
+            {% if chats %}
+
+                {% for chat in chats %}
+
+                <div class="chat-item">
+
+                    <a class="chat-title"
+                       href="{{ url_for('ai_assistant', mode=selected_mode, chat_id=chat.id) }}">
+                        {{ chat.title or 'New Chat' }}
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('ai_assistant', mode=selected_mode) }}"
+                          onsubmit="return confirm('Delete this chat?');">
+
+                        <input type="hidden" name="action" value="delete_chat">
+                        <input type="hidden" name="chat_id" value="{{ chat.id }}">
+                        <input type="hidden" name="mode" value="{{ selected_mode }}">
+
+                        <button type="submit" class="delete-btn">🗑</button>
+
+                    </form>
+
+                </div>
+
+                {% endfor %}
+
+                <form method="POST"
+                      action="{{ url_for('ai_assistant', mode=selected_mode) }}"
+                      onsubmit="return confirm('Delete all chats of this AI mode?');">
+
+                    <input type="hidden" name="action" value="delete_all_mode">
+                    <input type="hidden" name="mode" value="{{ selected_mode }}">
+
+                    <button type="submit" class="delete-all">
+                        Delete All {{ selected_mode|title }} Chats
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p class="empty-history">
+                    No chats in this AI mode yet.
+                    Start a new chat by sending a message.
+                </p>
+
+            {% endif %}
+
+        </aside>
+
+        <main class="chat-area">
+
+            <div class="chat-box">
+
+                {% if messages %}
+
+                    {% for msg in messages %}
+
+                        {% if msg.role == 'user' %}
+
+                            <div class="message user-message">
+                                <strong>You</strong>
+                                {{ msg.content }}
+                            </div>
+
+                        {% else %}
+
+                            <div class="message ai-message">
+                                <strong>🦋 LifeOS AI</strong>
+                                {{ msg.content }}
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="welcome">
+                        <span>🦋</span>
+                        <h2>Hello! How can I help you?</h2>
+                        <p>
+                            Select an AI mode and ask your question.<br>
+                            Your chat history stays separate for each mode.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <form method="POST" class="input-box">
+
+                <input type="hidden" name="mode"
+                       value="{{ selected_mode }}">
+
+                <input type="hidden" name="chat_id"
+                       value="{{ active_chat_id or '' }}">
+
+                <textarea
+                    name="message"
+                    placeholder="Ask anything... Type your question here."
+                    required
+                ></textarea>
+
+                <div class="bottom">
+                    <span class="hint">Powered by Gemini AI</span>
+                    <button type="submit">Ask AI ↗</button>
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+function changeMode(mode) {
+    window.location.href =
+        "{{ url_for('ai_assistant') }}?mode=" + encodeURIComponent(mode);
+}
+</script>
+
+</body>
+</html>
